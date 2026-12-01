@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class LevelBase : MonoBehaviour, IEPausable {
+public abstract class LevelBase : MonoBehaviour, IEPausable, IEUpgradable {
 
     public float levelMax = 100f;
     protected float currentLevel = 50f;
@@ -28,6 +28,8 @@ public abstract class LevelBase : MonoBehaviour, IEPausable {
 
     public abstract void LevelReachedZero();
 
+    public abstract void Upgrade();
+
     public float LevelPercent() {
         return currentLevel / levelMax;
     }
@@ -36,7 +38,7 @@ public abstract class LevelBase : MonoBehaviour, IEPausable {
         isPaused = true;
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         isPaused = false;
     }
 }

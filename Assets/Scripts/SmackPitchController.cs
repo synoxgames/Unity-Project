@@ -7,16 +7,14 @@ public class SmackPitchController : MonoBehaviour
     [Range(-3, 3)] public float minPitch = 0.25f, maxPitch = 1.25f;
     public float pitchDropStart = 0.1f, pitchClimbStart = 0.85f;
     AudioSource musicController;
-    LevelManager lm;
 
     private void Start() {
-        lm = FindObjectOfType<LevelManager>();
         musicController = GetComponent<AudioSource>();
     }
 
 
     private void Update() {
-        float opiumLvl = lm.GetSmackPercent();
+        float opiumLvl = SmackLevelManager.instance.LevelPercent();
         float targetPitch = 1f;
 
         if (opiumLvl < pitchDropStart) {

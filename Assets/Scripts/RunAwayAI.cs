@@ -119,7 +119,7 @@ public class RunAwayAI : MonoBehaviour, IEPausable
         isPaused = true;
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         agent.isStopped = false;
         isPaused = false;
     }

@@ -49,7 +49,7 @@ public class XPHandler : MonoBehaviour
     public void LevelUp() {
         currentLevel++;
         nextLevelXP = Mathf.Pow(currentLevel, LEVEL_MULTIPLIER) + 5f;
-        SkillTreeManager.instance.AddPerkPoint(1);
+        SkillTreeManager.instance.AddSkillPoint(1);
         UpdateSlider();
     }
 

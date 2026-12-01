@@ -145,6 +145,7 @@ public class PlayerMovement : MonoBehaviour, IEPausable
 
     public void Sprint(bool state)
     {
+        if (state == isSprinting) return;
         isSprinting = state;
 
         if (state)
@@ -255,9 +256,10 @@ public class PlayerMovement : MonoBehaviour, IEPausable
     public void OnPause() {
         canMove = false;
         if (isSprinting) Sprint(false);
+        if (isWalking) isWalking = false;
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         canMove = true;
     }
 }

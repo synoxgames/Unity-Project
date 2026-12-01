@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 
-public class ArmManager : MonoBehaviour
+public class ArmManager : MonoBehaviour, IEPausable
 {
     [Header("Arm Sprites")]
     public Image armImage;
@@ -25,6 +25,7 @@ public class ArmManager : MonoBehaviour
     public bool isDead = false;
 
     public static ArmManager instance;
+    bool isPaused = false;
 
     private void Awake() {
         if (instance != this) Destroy(instance);
@@ -33,6 +34,8 @@ public class ArmManager : MonoBehaviour
 
     void Update()
     {
+        if (isPaused) return;
+
         if (!isInjecting && Input.GetKeyDown(injectKey) && levelManager.smackCount > 0 && !grabbing)
         {
             StartCoroutine(Inject());
@@ -51,7 +54,7 @@ public class ArmManager : MonoBehaviour
         XPHandler.instance.AddXP(1f);
         armImage.sprite = idleSprite;
         isInjecting = false;
-        levelManager.UpdateSmackLevel(20f); // Increase smack level by 10
+        SmackLevelManager.instance.IncreaseLevel(20f); // Increase smack level by x
     }
 
     public void SetGrabbing(bool isGrabbing)
@@ -88,5 +91,14 @@ public class ArmManager : MonoBehaviour
         yield return new WaitForSeconds(1f);
         // Reset the scene or perform any other action needed after KYS
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    public void OnPause() {
+        isPaused = true;
+
+    }
+ 
+    public void OnResume() {
+        isPaused = false;
     }
 }

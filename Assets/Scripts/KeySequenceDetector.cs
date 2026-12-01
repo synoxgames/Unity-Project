@@ -60,7 +60,7 @@ public class KeySequenceDetector : MonoBehaviour, IEPausable
         isPaused = true;
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         isPaused = false;
     }
 }

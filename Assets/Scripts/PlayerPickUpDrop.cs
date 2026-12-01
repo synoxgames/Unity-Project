@@ -59,7 +59,7 @@ public class PlayerPickUpDrop : MonoBehaviour, IEPausable
         isPaused = true;
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         isPaused = false;
     }
 }

@@ -55,7 +55,7 @@ public class WarningHandler : MonoBehaviour, IEPausable
         isPaused = true;
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         isPaused = false;
     }
 }

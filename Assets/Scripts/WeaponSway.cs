@@ -54,7 +54,7 @@ public class WeaponSway : MonoBehaviour, IEPausable {
         isPaused = true;
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         isPaused = false;
     }
 }

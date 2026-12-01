@@ -2,8 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DragonChaseManager : LevelBase, IEUpgradable {
-
+public class DragonChaseManager : LevelBase {
+    [Header("UI")]
     public Transform dragonTail;
     public Vector3 startPosition;
     public Vector3 endPosition;
@@ -32,6 +32,16 @@ public class DragonChaseManager : LevelBase, IEUpgradable {
         if (LevelPercent() <= warningThreshold) warningText.StartWarning("Chase Me", 0.1f);
         else warningText.StopWarning();
     }
+    public override void IncreaseLevel(float amount) {
+        currentLevel += amount;
+
+        XPHandler.instance.AddXP(amount / 100f);
+
+        if (currentLevel >= levelMax) {
+            LevelMaxedOut();
+            currentLevel = levelMax;
+        }
+    }
 
 
 
@@ -43,4 +53,7 @@ public class DragonChaseManager : LevelBase, IEUpgradable {
        ArmManager.instance.KYS();
     }
 
+    public override void Upgrade() {
+        throw new System.NotImplementedException();
+    }
 }

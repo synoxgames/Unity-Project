@@ -7,15 +7,8 @@ using UnityEngine.Rendering.PostProcessing;
 public class LevelManager : MonoBehaviour
 {
     [Header("Smack Level Settings")]
-    [SerializeField] private Slider smackSlider;
-    [SerializeField] private float maxSmackLevel = 100f;
-    [SerializeField] private float startSmackLevel = 50f;
-    [SerializeField] private float smackDecreaseRate = 1f; // Rate at which smack decreases per second
-    private float currentSmackLevel = 0f;
     public int smackCount = 0; // Count of smack injections
     public TextMeshProUGUI smackCountText;
-    public Gradient colourGradient;
-    public Image smackFillSprite;
     private bool hasDied;
 
     public SuspicionHandler suspicion;
@@ -30,11 +23,7 @@ public class LevelManager : MonoBehaviour
     public Image blackScreen;
     public bool debug = false;
 
-    [Header("UI Elements - Warnings")]
-    public WarningHandler smackWarningHandler;
-    public float withdrawlWarnThreshold = 0.1f;
-    public float overdoseWarnThreshold = 0.7f;
-    public float smackBlinkSpeed = 0.33f;
+
 
     [Header("Other")]
     public GameObject hallucinationsHolder;
@@ -45,8 +34,6 @@ public class LevelManager : MonoBehaviour
     {
         blackScreen.gameObject.SetActive(true);
         StartCoroutine(FadeIn()); // Start fade-in effect
-        currentSmackLevel = startSmackLevel;
-        smackSlider.value = startSmackLevel;
         smackCount = 0; // Reset smack count at the start
         smackCountText = GameObject.Find("SmackCountText").GetComponent<TextMeshProUGUI>();
         moneyText.text = "Broke Ass";
@@ -58,7 +45,7 @@ public class LevelManager : MonoBehaviour
     void Update()
     {
         // Decrease smack level over time
-        UpdateSmackLevel(-smackDecreaseRate * Time.deltaTime);
+        //UpdateSmackLevel(-smackDecreaseRate * Time.deltaTime);
 
         if (Input.GetKeyDown(KeyCode.H))
         {
@@ -81,51 +68,7 @@ public class LevelManager : MonoBehaviour
         UpdateUI();
     }
 
-    public void UpdateSmackLevel(float value)
-    {
-        currentSmackLevel += value;
-        currentSmackLevel = Mathf.Clamp(currentSmackLevel, 0f, maxSmackLevel);
-        smackSlider.value = currentSmackLevel;
-
-        smackFillSprite.color = colourGradient.Evaluate(currentSmackLevel / maxSmackLevel);
-        postProcessVol.weight = currentSmackLevel / maxSmackLevel;
-
-
-        if ((currentSmackLevel / maxSmackLevel) <= withdrawlWarnThreshold) {
-            smackWarningHandler.StartWarning("HEROIN REQUIRED ASAP", smackBlinkSpeed);
-        } else if ((currentSmackLevel / maxSmackLevel) >= overdoseWarnThreshold) {
-            smackWarningHandler.StartWarning("NEARING OVERDOSE!", smackBlinkSpeed);
-        } else smackWarningHandler.StopWarning();
-
-        if ((currentSmackLevel / maxSmackLevel) <= 0.25f)
-        {
-            if (!hallucinationsHolder.activeSelf)
-                hallucinationsHolder.SetActive(true);
-        }
-        else
-        {
-            if (hallucinationsHolder.activeSelf)
-                hallucinationsHolder.SetActive(false);
-        }
-
-        if (debug) Debug.Log("Smack Level: " + currentSmackLevel.ToString("0.#"));
-
-        //Game Over Logic
-        if (currentSmackLevel > maxSmackLevel)
-        {
-            if (debug) Debug.Log("Too much smack, overdose! Suck shit, you lose!");
-            //TODO: Implement game over logic here
-        }
-        else if (currentSmackLevel <= 0f)
-        {
-            if (debug) Debug.Log("Withdrawal symptoms detected! Suck shit, you lose!");
-            if (!hasDied) {
-                ArmManager.instance.KYS();
-                hasDied = true;
-            }
-        }
-    }
-
+   
     public void UpdateMoney(int amount)
     {
         if (money + amount < 0)
@@ -199,10 +142,6 @@ public class LevelManager : MonoBehaviour
 
         // Ensure alpha is exactly 1 at the end
         blackScreen.color = new Color(0, 0, 0, 1);
-    }
-
-    public float GetSmackPercent() {
-        return currentSmackLevel / maxSmackLevel;
     }
 
     public void UpdateUI() {

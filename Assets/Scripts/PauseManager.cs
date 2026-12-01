@@ -2,22 +2,48 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class PauseManager : MonoBehaviour
 {
     public List<IEPausable> allPausableItems = new List<IEPausable>();
     public bool isGamePaused = false;
+    public AudioMixerGroup pausableAudio;
+    public float fadeTime = 1.25f;
+    public float pitchMax = 1f;
+    public float pitchMin = 0.1f;
+    float pitch = 1f;
+
+    public static PauseManager instance;
+
+    private void Awake() {
+        if (instance != this && instance != null) {
+            Destroy(instance);
+        }
+
+        instance = this;
+    }
 
     private void Start() {
         PopulateList();
+        ResumeGame(); // Make sure no lingering paused shite
+        pitch = pitchMax;
     }
 
     private void Update() {
-        
-        if (Input.GetKeyDown(KeyCode.X)) {
-            if (!isGamePaused) PauseGame();
-            else UnPauseGame();
+        if (isGamePaused && !pitch.Equals(pitchMin)) {
+            pitch -= fadeTime * Time.deltaTime;
+            if (pitch <= pitchMin) {
+                pitch = pitchMin;
+            }
+        } else if (!isGamePaused && !pitch.Equals(pitchMax)) {
+            pitch += fadeTime * Time.deltaTime;
+            if (pitch >= pitchMax) {
+                pitch = pitchMax;
+            }
         }
+
+        pausableAudio.audioMixer.SetFloat("Pitch", pitch);
     }
 
     public void PopulateList() {
@@ -33,10 +59,11 @@ public class PauseManager : MonoBehaviour
         isGamePaused = true;
     }
 
-    public void UnPauseGame() {
+    public void ResumeGame() {
         foreach (IEPausable pausable in allPausableItems) {
-            pausable.OnUnPause();
+            pausable.OnResume();
         }
+
 
         isGamePaused = false;
     }

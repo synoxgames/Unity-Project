@@ -47,12 +47,12 @@ public class DebugScript : MonoBehaviour
 
     public void IncreaseSmack()
     {
-        levelManager.UpdateSmackLevel(10f);
+        SmackLevelManager.instance.IncreaseLevel(10f);
     }
 
     public void DecreaseSmack()
     {
-        levelManager.UpdateSmackLevel(-10f);
+        SmackLevelManager.instance.DecreaseLevel(10f);
     }
 
     public void IncreaseSuspicion()

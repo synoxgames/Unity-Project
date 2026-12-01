@@ -26,8 +26,16 @@ public abstract class UpgradeBase : MonoBehaviour
     public abstract void LockUpgrade();
 
     public void UpdateUI() {
+        if (SkillTreeManager.instance.CanAfford(upgradeCost)) UnlockUpgrade();
+        else LockUpgrade();
+
+        upgradeButton.interactable = isUnlocked;
         upgradeText.text = upgradeName;
         amountText.text = $"{currentUpgrade}/{maxUpgrade} | {upgradeCost}SP";
         upgradeButton.interactable = isUnlocked;
+    }
+
+    private void OnEnable() {
+        UpdateUI();
     }
 }

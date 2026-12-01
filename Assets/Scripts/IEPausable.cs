@@ -2,6 +2,5 @@ public interface IEPausable {
 
     public void OnPause();
 
-    public void OnUnPause();
-
+    public void OnResume();
 }

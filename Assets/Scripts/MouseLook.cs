@@ -73,7 +73,7 @@ public class MouseLook : MonoBehaviour, IEPausable
         ChangeMouseState(false);
     }
 
-    public void OnUnPause() {
+    public void OnResume() {
         canUse = true;
         ChangeMouseState(true);
     }
