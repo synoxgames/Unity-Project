@@ -30,6 +30,10 @@ public abstract class LevelBase : MonoBehaviour, IEPausable, IEUpgradable {
 
     public abstract void Upgrade();
 
+    public float GetCurrentLevel() {
+        return currentLevel;
+    }
+
     public float LevelPercent() {
         return currentLevel / levelMax;
     }

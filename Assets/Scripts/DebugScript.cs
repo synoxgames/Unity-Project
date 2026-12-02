@@ -42,6 +42,8 @@ public class DebugScript : MonoBehaviour
                     SpawnTestFurniture();
                     break;
             }
+
+            print(SmackLevelManager.instance.GetCurrentLevel().ToString("#.000"));
         }
     }
 
