@@ -14,6 +14,12 @@ public class SmackLevelManager : LevelBase
     public Gradient colourGradient;
     public Image smackFillSprite;
 
+    [Header("UI - Smack Plunger")]
+    public Transform plunger;
+    public Vector3 startPosition;
+    public Vector3 endPosition;
+
+
     [Header("UI Elements - Warnings")]
     public WarningHandler smackWarningHandler;
     public float withdrawlWarnThreshold = 0.1f;
@@ -65,7 +71,8 @@ public class SmackLevelManager : LevelBase
         // Slider
         smackSlider.maxValue = levelMax;
         smackSlider.value = currentLevel;
-        smackFillSprite.color = colourGradient.Evaluate(LevelPercent());
+        smackFillSprite.color = colourGradient.Evaluate(1f - LevelPercent());
+        plunger.localPosition = Vector3.Lerp(endPosition, startPosition, LevelPercent());
 
         // Warning
         if ((currentLevel / levelMax) <= withdrawlWarnThreshold) {
