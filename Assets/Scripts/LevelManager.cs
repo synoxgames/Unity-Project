@@ -23,11 +23,19 @@ public class LevelManager : MonoBehaviour
     public Image blackScreen;
     public bool debug = false;
 
-
-
     [Header("Other")]
     public GameObject hallucinationsHolder;
     public PostProcessVolume postProcessVol;
+
+    public static LevelManager instance;
+
+    private void Awake() {
+        if (instance != null && instance != this) {
+            Destroy(instance);
+        }
+
+        instance = this;
+    }
 
     // Start is called before the first frame update
     void Start()

@@ -4,6 +4,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+[System.Serializable]
+public class UpgradeRequirement {
+    public UpgradeBase upgrade;
+    public int requiredLevel = 1;
+}
+
 public abstract class UpgradeBase : MonoBehaviour
 {
     public string upgradeName;
@@ -12,30 +18,46 @@ public abstract class UpgradeBase : MonoBehaviour
     public int maxUpgrade = 3;
     public int currentUpgrade = 0;
 
-    public List<UpgradeBase> connectedUpgrades;
+    public List<UpgradeRequirement> requirements;
     public bool isUnlocked;
 
     public TextMeshProUGUI upgradeText;
     public TextMeshProUGUI amountText;
     public Button upgradeButton;
 
+    public bool IsMaxed => currentUpgrade >= maxUpgrade;
+
+    public bool RequirementsMet {
+        get {
+            foreach (var r in requirements) {
+                if (r.upgrade == null) continue;
+                if (r.upgrade.currentUpgrade < r.requiredLevel) return false;
+            }
+            return true;
+        }
+    }
+
+    public bool CanPurchase =>
+       RequirementsMet && !IsMaxed && SkillTreeManager.instance.CanAfford(upgradeCost);
+
     public abstract void Upgrade();
 
-    public abstract void UnlockUpgrade();
-
-    public abstract void LockUpgrade();
+    protected virtual void Awake() {
+        upgradeButton.onClick.AddListener(Upgrade);
+    }
 
     public void UpdateUI() {
-        if (SkillTreeManager.instance.CanAfford(upgradeCost)) UnlockUpgrade();
-        else LockUpgrade();
+        bool unlocked = RequirementsMet;
+        gameObject.SetActive(unlocked);   // invisible until requirements are met
+        if (!unlocked) return;
 
-        upgradeButton.interactable = isUnlocked;
+        upgradeButton.interactable = CanPurchase;
         upgradeText.text = upgradeName;
-        amountText.text = $"{currentUpgrade}/{maxUpgrade} | {upgradeCost}SP";
-        upgradeButton.interactable = isUnlocked;
+        amountText.text = IsMaxed ? $"{currentUpgrade}/{maxUpgrade} | MAX"
+            : $"{currentUpgrade}/{maxUpgrade} | {upgradeCost}SP";
     }
 
     private void OnEnable() {
-        UpdateUI();
+        if (SkillTreeManager.instance != null) UpdateUI();
     }
 }

@@ -1,5 +1,5 @@
 
 public interface IEUpgradable
 {
-    public void Upgrade();
+    public void Upgrade(UpgradeType type);
 }

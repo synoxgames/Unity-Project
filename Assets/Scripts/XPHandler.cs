@@ -54,6 +54,7 @@ public class XPHandler : MonoBehaviour
         currentLevel++;
         nextLevelXP = Mathf.Pow(currentLevel, LEVEL_MULTIPLIER) + 5f;
         SkillTreeManager.instance.AddSkillPoint(1);
+        LevelManager.instance.UpdateMoney(30);
         UpdateSlider();
     }
 

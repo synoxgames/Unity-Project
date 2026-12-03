@@ -4,39 +4,20 @@ using UnityEngine;
 
 public class SmackLevelUpgrade : UpgradeBase
 {
+    public UpgradeType upgradeType;
     public LevelBase upgrade;
 
     private void Start() {
         UpdateUI();
     }
 
-    public override void LockUpgrade() {
-        isUnlocked = false;
-    }
-
-    public override void UnlockUpgrade() {
-        isUnlocked = true;
-    }
-
     public override void Upgrade() {
-        if (!isUnlocked) {
-            return;
-        }
+        if (!CanPurchase) return;
+        if (!SkillTreeManager.instance.SpendSkillPoints(upgradeCost)) return;
 
-        if (currentUpgrade >= maxUpgrade) {
-            LockUpgrade();
-            // Upgrade is maxed out, lock that shit down ASAP
-            return;
-        }
-
-        if (!SkillTreeManager.instance.SpendSkillPoints(upgradeCost)) {
-            // make fun of them for being a broke ass bitch or sm shi
-            return;
-        }
-
-       
         currentUpgrade++;
-        upgrade.Upgrade();
-        UpdateUI();
+        upgrade.Upgrade(upgradeType);
+
+        SkillTreeManager.instance.RefreshAllNodes();   // re-checks every node's requirements
     }
 }

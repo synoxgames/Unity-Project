@@ -29,7 +29,7 @@ public class SuspicionHandler : LevelBase
         return;
     }
 
-    public override void Upgrade() {
+    public override void Upgrade(UpgradeType type) {
         throw new System.NotImplementedException();
     }
 }

@@ -53,7 +53,7 @@ public class DragonChaseManager : LevelBase {
        ArmManager.instance.KYS();
     }
 
-    public override void Upgrade() {
+    public override void Upgrade(UpgradeType type) {
         throw new System.NotImplementedException();
     }
 }

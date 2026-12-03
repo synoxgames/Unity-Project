@@ -7,18 +7,20 @@ using UnityEngine.UI;
 public class SmackLevelManager : LevelBase
 {
     [Header("Smack Level Settings")]
+    public float injectionIncrease = 10f;
     public float smackDecreaseRate = 1f;
 
     [Header("UI - Smack Slider")]
     public Slider smackSlider;
-    public Gradient colourGradient;
+    public Gradient smackColourGradient;
+    public Gradient textColourGradient;
     public Image smackFillSprite;
+    public Text smackText;
 
     [Header("UI - Smack Plunger")]
     public Transform plunger;
     public Vector3 startPosition;
     public Vector3 endPosition;
-
 
     [Header("UI Elements - Warnings")]
     public WarningHandler smackWarningHandler;
@@ -71,8 +73,11 @@ public class SmackLevelManager : LevelBase
         // Slider
         smackSlider.maxValue = levelMax;
         smackSlider.value = currentLevel;
-        smackFillSprite.color = colourGradient.Evaluate(1f - LevelPercent());
+        smackFillSprite.color = smackColourGradient.Evaluate(1f - LevelPercent());
         plunger.localPosition = Vector3.Lerp(endPosition, startPosition, LevelPercent());
+
+        smackText.text = $"{(LevelPercent() * 100f):0.0}";
+        smackText.color = textColourGradient.Evaluate(1f - LevelPercent());
 
         // Warning
         if ((currentLevel / levelMax) <= withdrawlWarnThreshold) {
@@ -82,7 +87,15 @@ public class SmackLevelManager : LevelBase
         } else smackWarningHandler.StopWarning();
     }
 
-    public override void Upgrade() {
-        smackDecreaseRate /= 1.025f;
+    public override void Upgrade(UpgradeType type) {
+        switch (type) {
+            case UpgradeType.DecreaseDecay:
+                smackDecreaseRate /= 1.05f;
+                break;
+            case UpgradeType.IncreasePotency:
+                injectionIncrease *= 1.25f;
+                break;
+        }
+        
     }
 }

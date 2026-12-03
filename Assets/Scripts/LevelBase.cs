@@ -28,7 +28,7 @@ public abstract class LevelBase : MonoBehaviour, IEPausable, IEUpgradable {
 
     public abstract void LevelReachedZero();
 
-    public abstract void Upgrade();
+    public abstract void Upgrade(UpgradeType type);
 
     public float GetCurrentLevel() {
         return currentLevel;

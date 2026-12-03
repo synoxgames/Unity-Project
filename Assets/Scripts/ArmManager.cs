@@ -54,7 +54,7 @@ public class ArmManager : MonoBehaviour, IEPausable
         XPHandler.instance.AddXP(1f);
         armImage.sprite = idleSprite;
         isInjecting = false;
-        SmackLevelManager.instance.IncreaseLevel(20f); // Increase smack level by x
+        SmackLevelManager.instance.IncreaseLevel(SmackLevelManager.instance.injectionIncrease); // Increase smack level by x
     }
 
     public void SetGrabbing(bool isGrabbing)

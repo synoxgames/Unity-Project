@@ -38,6 +38,7 @@ public class SkillTreeManager : MonoBehaviour
 
         skillTreeScreen.SetActive(true);
         UpdateUI();
+        RefreshAllNodes();
         PauseManager.instance.PauseGame();
     }
 
@@ -51,7 +52,10 @@ public class SkillTreeManager : MonoBehaviour
     public void AddSkillPoint(int sp) {
         skillPoints += sp;
 
-        if (skillTreeScreen.activeSelf) UpdateUI();
+        if (skillTreeScreen.activeSelf) {
+            UpdateUI();
+            RefreshAllNodes();
+        }
     }
 
     public bool SpendSkillPoints(int cost) {
@@ -63,7 +67,7 @@ public class SkillTreeManager : MonoBehaviour
     }
 
     public void UpdateUI() {
-        skillPointText.text = $"{GetCurrentSP()}SP";
+        skillPointText.text = $"{GetCurrentSP()} SP";
     }
 
     public int GetCurrentSP() {
@@ -73,4 +77,11 @@ public class SkillTreeManager : MonoBehaviour
     public bool CanAfford(int cost) {
         return skillPoints >= cost;
     }
+    public void RefreshAllNodes() {
+        foreach (var n in skillTreeScreen.GetComponentsInChildren<UpgradeBase>(true))
+            n.UpdateUI();
+    }
+
+
+
 }
